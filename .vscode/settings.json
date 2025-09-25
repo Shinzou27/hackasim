@@ -51,5 +51,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "HackathonSim.sln"
+    "dotnet.defaultSolution": "Hackasim.sln"
 }

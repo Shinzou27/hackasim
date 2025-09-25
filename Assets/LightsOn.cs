@@ -16,7 +16,9 @@ public class LightsOn : MonoBehaviour
     [SerializeField] private XRGrabInteractable leftInteractable;
     [SerializeField] private XRGrabInteractable rightInteractable;
     [SerializeField] private Transform rightLastMeshTransform;
+    [SerializeField] private ParticleSystem particleSystem;
     private float elapsed;
+    private bool particleShot;
     private bool linked = false;
     void Update()
     {
@@ -24,11 +26,17 @@ public class LightsOn : MonoBehaviour
         {
             if (Vector3.Distance(wireLeft.position, wireRight.position) < distanceThreshold)
             {
+                if (!particleShot)
+                {
+                    
+                }
                 lightBulb.intensity = 1;
                 elapsed += Time.deltaTime;
+                particleShot = true;
             }
             else
             {
+                particleShot = false;
                 lightBulb.intensity = 0;
                 elapsed = 0f;
             }
